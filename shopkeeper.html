@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="QWIKO Shopkeeper Dashboard">
+  <title>QWIKO | Shopkeeper Dashboard</title>
+  <link rel="stylesheet" href="assets/css/shopkeeper.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="brand" aria-label="QWIKO Home">
+        <span class="brand-mark">Q</span>
+        <span class="brand-name">WIKO</span>
+      </a>
+
+      <div class="dashboard-label">Shopkeeper Panel</div>
+
+      <!-- PROFILE MENU -->
+      <div class="profile-menu">
+
+        <button
+          type="button"
+          class="profile-icon-button"
+          id="profile-toggle"
+          aria-label="Open shopkeeper profile"
+          aria-expanded="false"
+          aria-controls="profile-panel"
+        >
+          <svg viewBox="0 0 24 24" width="23" height="23"
+            fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
+          </svg>
+        </button>
+
+        <section class="profile-panel" id="profile-panel" hidden>
+
+          <div class="profile-panel-heading">
+            <div class="profile-heading-icon">
+              <svg viewBox="0 0 24 24" width="25" height="25"
+                fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
+              </svg>
+            </div>
+
+            <div>
+              <p class="profile-eyebrow">ACCOUNT SETTINGS</p>
+              <h2>Shopkeeper Profile</h2>
+              <p>Your shop information</p>
+            </div>
+
+            <button
+              type="button"
+              id="profile-close"
+              class="profile-close"
+              aria-label="Close profile"
+            >×</button>
+          </div>
+
+          <div class="profile-panel-body">
+
+            <div class="profile-section-label">
+              <span>PERSONAL & SHOP DETAILS</span>
+            </div>
+
+            <div id="profile-details">
+
+              <div class="profile-detail">
+                <span class="profile-detail-icon">🏪</span>
+                <div>
+                  <span>Shop name</span>
+                  <p id="profile-shop-name">Loading...</p>
+                </div>
+              </div>
+
+              <div class="profile-detail">
+                <span class="profile-detail-icon">✉</span>
+                <div>
+                  <span>Email address</span>
+                  <p id="profile-email">Loading...</p>
+                </div>
+              </div>
+
+              <div class="profile-detail">
+                <span class="profile-detail-icon">☎</span>
+                <div>
+                  <span>Phone number</span>
+                  <p id="profile-phone">Not added</p>
+                </div>
+              </div>
+
+              <div class="profile-detail">
+                <span class="profile-detail-icon">⌖</span>
+                <div>
+                  <span>Shop address</span>
+                  <p id="profile-address">Not added</p>
+                </div>
+              </div>
+
+              <div class="profile-detail">
+                <span class="profile-detail-icon">✓</span>
+                <div>
+                  <span>Approval status</span>
+                  <p id="profile-status">Checking...</p>
+                </div>
+              </div>
+
+            </div>
+
+            <button
+              type="button"
+              class="profile-edit-button"
+              id="edit-profile-button"
+            >
+              <span>Edit Profile</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <!-- EDIT PROFILE FORM -->
+            <form id="profile-form" hidden>
+
+              <div class="profile-section-label">
+                <span>EDIT SHOP INFORMATION</span>
+              </div>
+
+              <label for="edit-shop-name">Shop name</label>
+              <input
+                id="edit-shop-name"
+                type="text"
+                maxlength="120"
+                placeholder="Enter your shop name"
+                required
+              >
+
+              <label for="edit-phone">Phone number</label>
+              <input
+                id="edit-phone"
+                type="tel"
+                maxlength="20"
+                placeholder="Enter phone number"
+              >
+
+              <label for="edit-address">Shop address</label>
+              <textarea
+                id="edit-address"
+                rows="3"
+                maxlength="500"
+                placeholder="Enter complete shop address"
+              ></textarea>
+
+              <div class="profile-actions">
+
+                <button
+                  type="submit"
+                  id="save-profile-button"
+                >
+                  Save Changes
+                </button>
+
+                <button
+                  type="button"
+                  id="cancel-profile-button"
+                >
+                  Cancel
+                </button>
+
+              </div>
+
+            </form>
+
+            <!-- PROFILE MESSAGE -->
+            <p
+              id="profile-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+            <!-- LOGOUT BUTTON -->
+            <button
+              type="button"
+              id="logout-button"
+              onclick="alert('Logout button click detected')"
+              class="profile-logout-button"
+              style="display:block;width:100%;margin-top:14px;padding:12px 16px;border:1px solid #fecaca;border-radius:10px;background:#fff5f5;color:#b91c1c;font:inherit;font-weight:600;cursor:pointer;"
+            >
+              Logout
+            </button>
+
+          </div>
+
+        </section>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN DASHBOARD -->
+  <main class="dashboard-container">
+
+    <!-- WELCOME -->
+    <section class="welcome-section">
+
+      <div>
+        <p class="eyebrow">SHOP DASHBOARD</p>
+        <h1>Welcome back!</h1>
+        <p>Manage your printing orders from one place.</p>
+      </div>
+
+      <div class="shop-status">
+        <span class="status-dot"></span>
+        Dashboard active
+      </div>
+
+    </section>
+
+    <!-- ORDER STATISTICS -->
+    <section class="stats-grid" aria-label="Order statistics">
+
+      <article class="stat-card">
+        <p>Total Orders</p>
+        <h2 id="total-orders">0</h2>
+      </article>
+
+      <article class="stat-card">
+        <p>New Orders</p>
+        <h2 id="new-orders">0</h2>
+      </article>
+
+      <article class="stat-card">
+        <p>Printing</p>
+        <h2 id="printing-orders">0</h2>
+      </article>
+
+      <article class="stat-card">
+        <p>Completed</p>
+        <h2 id="completed-orders">0</h2>
+      </article>
+
+    </section>
+
+    <!-- SHOP QR CODE -->
+    <section
+      class="shop-qr-section"
+      id="shop-qr-section"
+    >
+
+      <div class="shop-qr-heading">
+
+        <div>
+          <p class="eyebrow">CUSTOMER CONNECTION</p>
+          <h2>My Shop QR Code</h2>
+          <p>
+            Make it easy for customers to submit their
+            printing documents by scanning your QR code.
+          </p>
+        </div>
+
+        <span class="shop-qr-badge">
+          <span class="shop-qr-badge-dot"></span>
+          Your unique QR
+        </span>
+
+      </div>
+
+      <div class="shop-qr-content">
+
+        <div class="shop-qr-display">
+
+          <div class="shop-qr-display-heading">
+            <span>YOUR SHOP CODE</span>
+          </div>
+
+          <div
+            class="shop-qr-image"
+            id="shop-qr-code"
+          >
+            <p id="shop-qr-loading">
+              Your shop QR code will appear here...
+            </p>
+          </div>
+
+          <p class="shop-qr-scan-caption">
+            Scan using your phone camera
+          </p>
+
+        </div>
+
+        <div class="shop-qr-information">
+
+          <span class="shop-qr-info-label">
+            YOUR CUSTOMER CONNECTION
+          </span>
+
+          <h3 id="shop-qr-name">
+            Loading shop details...
+          </h3>
+
+          <p class="shop-qr-description">
+            Customers can scan this QR code using their
+            phone camera. Their document upload page
+            will open automatically.
+          </p>
+
+          <div class="shop-qr-link-heading">
+            Your shop upload link
+          </div>
+
+          <div
+            class="shop-qr-url"
+            id="shop-qr-url"
+          >
+            Preparing your shop link...
+          </div>
+
+          <div class="shop-qr-actions">
+
+            <button
+              type="button"
+              id="download-shop-qr"
+              class="shop-qr-download"
+              disabled
+            >
+              <span aria-hidden="true">↓</span>
+              Download QR
+            </button>
+
+            <button
+              type="button"
+              id="print-shop-qr"
+              class="shop-qr-print"
+              disabled
+            >
+              <span aria-hidden="true">▣</span>
+              Print QR
+            </button>
+
+          </div>
+
+          <p
+            id="shop-qr-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div class="shop-qr-tip">
+            <span aria-hidden="true">💡</span>
+            <p>
+              Display this QR code at your shop counter
+              so customers can easily place printing orders.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PRINTING ORDERS -->
+    <section class="orders-section">
+
+      <div class="orders-heading">
+
+        <div>
+          <h2>Printing Orders</h2>
+          <p>View and manage customer orders.</p>
+        </div>
+
+        <div class="orders-controls">
+
+          <span
+            class="order-count"
+            id="order-count"
+          >
+            0 orders
+          </span>
+
+          <button
+            type="button"
+            id="refresh-orders"
+            class="refresh-orders-button"
+          >
+            Refresh Orders
+          </button>
+
+        </div>
+
+      </div>
+
+      <div
+        id="orders-message"
+        class="orders-message"
+        role="status"
+        aria-live="polite"
+      >
+        Loading your orders...
+      </div>
+
+      <div
+        id="orders-list"
+        class="orders-list"
+        aria-live="polite"
+      ></div>
+
+      <div
+        id="orders-empty"
+        class="orders-placeholder"
+        hidden
+      >
+
+        <div class="empty-icon" aria-hidden="true">
+
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+            <path d="M14 2v6h6"/>
+            <path d="M8 13h8"/>
+            <path d="M8 17h8"/>
+          </svg>
+
+        </div>
+
+        <h3>No orders yet</h3>
+
+        <p>
+          Customer printing orders will appear here
+          when customers submit documents.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="dashboard-footer">
+
+    <p>
+      © <span id="current-year"></span>
+      QWIKO. All rights reserved.
+    </p>
+
+    <p>Scan. Send. Print.</p>
+
+  </footer>
+
+  <!-- SHOPKEEPER JAVASCRIPT -->
+  <script
+    type="module"
+    src="assets/js/shopkeeper.js"
+  ></script>
+
+</body>
+</html>

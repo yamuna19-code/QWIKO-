@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fc">
+
+  <title>QWIKO | Choose Your Destination</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f5f7fc;
+      color: #1c2d49;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 25px 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e5eaf2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #243b70;
+      color: white;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      color: #243b70;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .top-label {
+      padding: 9px 15px;
+      border: 1px solid #dce5f2;
+      border-radius: 30px;
+      background: white;
+      color: #526681;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 76px 15px 45px;
+    }
+
+    .eyebrow {
+      color: #426bb0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      color: #172b4d;
+      font-size: clamp(32px, 5vw, 45px);
+      font-weight: 750;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #738096;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 235px;
+      padding: 28px;
+      background: #ffffff;
+      border: 1px solid #e6ebf3;
+      border-radius: 17px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 5px 18px rgba(27, 47, 80, .035);
+      transition: transform .25s ease, box-shadow .25s ease,
+                  border-color .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #a9bee2;
+      box-shadow: 0 15px 35px rgba(27, 47, 80, .09);
+    }
+
+    .icon-box {
+      width: 53px;
+      height: 53px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #edf3ff;
+      color: #315a9e;
+      margin-bottom: 23px;
+    }
+
+    .icon-box svg {
+      width: 27px;
+      height: 27px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card h2 {
+      color: #1d3152;
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #748196;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      color: #315a9e;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .arrow {
+      font-size: 21px;
+      transition: transform .2s ease;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    .back-link {
+      display: block;
+      width: fit-content;
+      margin: 36px auto 0;
+      color: #63738c;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      color: #315a9e;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8a96a8;
+      font-size: 12px;
+      padding: 35px 0 10px;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 20px 17px;
+      }
+
+      .top-label {
+        font-size: 10px;
+        padding: 8px 10px;
+      }
+
+      .hero {
+        padding: 55px 5px 32px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .card {
+        min-height: 210px;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">Q</span>
+        <span class="brand-name">WIKO</span>
+      </a>
+
+      <span class="top-label">PLATFORM ACCESS</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">WELCOME TO QWIKO</div>
+      <h1>Choose your destination</h1>
+      <p>
+        Select your workspace and continue to the
+        right QWIKO service.
+      </p>
+    </section>
+
+    <section class="cards">
+
+      <a href="shopkeeper.html" class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10h18l-2-6H5l-2 6Z"/>
+            <path d="M4 10v10h16V10"/>
+            <path d="M9 20v-6h6v6"/>
+            <path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+          </svg>
+        </div>
+        <h2>Shopkeeper Dashboard</h2>
+        <p>
+          Manage your shop profile, QR code, customer
+          orders and printing operations.
+        </p>
+        <div class="card-footer">
+          <span>Open Shopkeeper Panel</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a href="admin-login.html" class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            <path d="M12 14v3"/>
+          </svg>
+        </div>
+        <h2>Admin Login</h2>
+        <p>
+          Secure administrator sign-in to access
+          QWIKO management features.
+        </p>
+        <div class="card-footer">
+          <span>Open Admin Login</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a href="admin.html" class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <path d="M9 3v18M3 9h18"/>
+            <path d="M13 13h4M13 17h4"/>
+          </svg>
+        </div>
+        <h2>Admin Dashboard</h2>
+        <p>
+          Review shop registrations, approve shops
+          and manage the QWIKO platform.
+        </p>
+        <div class="card-footer">
+          <span>Open Admin Dashboard</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a href="send-documents.html" class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h8"/>
+          </svg>
+        </div>
+        <h2>Customer Page</h2>
+        <p>
+          Send documents to your selected printing
+          shop using its unique QWIKO QR code.
+        </p>
+        <div class="card-footer">
+          <span>Open Customer Page</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+    </section>
+
+    <a href="index.html" class="back-link">
+      ← Back to QWIKO Home
+    </a>
+
+    <footer class="footer">
+      © <span id="year"></span> QWIKO. Scan. Send. Print.
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>

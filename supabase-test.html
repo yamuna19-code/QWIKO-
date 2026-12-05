@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QWIKO Database Test</title>
+</head>
+<body>
+  <h1>QWIKO Database Test</h1>
+  <p id="result">Starting connection test...</p>
+
+  <script type="module">
+    const result = document.getElementById("result");
+
+    async function testConnection() {
+      try {
+        result.textContent = "Loading Supabase...";
+
+        const { supabase } = await import("./supabase.js");
+
+        result.textContent = "Checking database...";
+
+        const { error } = await supabase
+          .from("shops")
+          .select("id")
+          .limit(1);
+
+        if (error) throw error;
+
+        result.textContent =
+          "SUCCESS! QWIKO is connected to Supabase.";
+
+      } catch (error) {
+        console.error("QWIKO connection error:", error);
+        result.textContent = "ERROR: " + error.message;
+      }
+    }
+
+    testConnection();
+  </script>
+</body>
+</html>

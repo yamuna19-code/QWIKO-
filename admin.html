@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a32">
+  <meta name="description" content="QWIKO platform administration dashboard">
+  <title>QWIKO | Admin Dashboard</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <aside class="sidebar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">Q</span>
+        <span>WIKO</span>
+      </a>
+
+      <div class="sidebar-caption">WORKSPACE</div>
+
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="#dashboard" class="nav-link active">
+          <span class="nav-icon">⌂</span>
+          <span>Overview</span>
+        </a>
+        <a href="#approvals" class="nav-link">
+          <span class="nav-icon">◷</span>
+          <span>Shop Approvals</span>
+          <span class="nav-count" id="sidebar-pending-count">0</span>
+        </a>
+        <a href="#shops" class="nav-link">
+          <span class="nav-icon">▤</span>
+          <span>All Shopkeepers</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">Q</div>
+          <strong>QWIKO Platform</strong>
+          <p>Administration workspace</p>
+        </div>
+        <a href="index.html" class="nav-link website-link">
+          <span class="nav-icon">↗</span>
+          <span>Visit Website</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow">PLATFORM CONTROL CENTER</p>
+          <h1>Admin Dashboard</h1>
+          <p class="topbar-subtitle">Manage your QWIKO platform and shop network.</p>
+        </div>
+
+        <div class="admin-account">
+          <div class="admin-avatar">A</div>
+          <div class="admin-identity">
+            <strong>Administrator</strong>
+            <span>Platform Admin</span>
+          </div>
+          <button type="button" id="admin-logout" class="logout-button">
+            Logout <span>↗</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="welcome-section" id="dashboard">
+        <div>
+          <span class="welcome-tag"><span class="live-dot"></span> PLATFORM OVERVIEW</span>
+          <h2>Welcome back, Admin.</h2>
+          <p>Here’s what’s happening across your QWIKO shop network.</p>
+        </div>
+        <div class="welcome-date" id="dashboard-date"></div>
+      </section>
+
+      <section class="statistics-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">AT A GLANCE</span>
+            <h2>Registration Overview</h2>
+            <p>A live snapshot of shopkeeper registrations.</p>
+          </div>
+          <button type="button" class="refresh-button" id="refresh-dashboard">
+            <span>↻</span> Refresh data
+          </button>
+        </div>
+
+        <div class="statistics-grid">
+          <article class="stat-card total-stat">
+            <div class="stat-top">
+              <span class="stat-name">Total Shopkeepers</span>
+              <span class="stat-icon">▤</span>
+            </div>
+            <h3 id="total-shops-count">—</h3>
+            <p>All registered shops</p>
+          </article>
+
+          <article class="stat-card pending-stat">
+            <div class="stat-top">
+              <span class="stat-name">Pending Approvals</span>
+              <span class="stat-icon">◷</span>
+            </div>
+            <h3 id="pending-shops-count">—</h3>
+            <p>Awaiting your review</p>
+          </article>
+
+          <article class="stat-card approved-stat">
+            <div class="stat-top">
+              <span class="stat-name">Approved Shops</span>
+              <span class="stat-icon">✓</span>
+            </div>
+            <h3 id="approved-shops-count">—</h3>
+            <p>Approved on QWIKO</p>
+          </article>
+
+          <article class="stat-card rejected-stat">
+            <div class="stat-top">
+              <span class="stat-name">Rejected Shops</span>
+              <span class="stat-icon">×</span>
+            </div>
+            <h3 id="rejected-shops-count">—</h3>
+            <p>Rejected registrations</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="approvals">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">ACTION REQUIRED</span>
+            <h2>Shop Approval Centre</h2>
+            <p>Review new shop registrations before they join QWIKO.</p>
+          </div>
+          <span class="section-counter" id="approval-section-count">0 pending</span>
+        </div>
+
+        <div id="approval-list" class="shop-grid">
+          <p class="loading-message">Loading shopkeeper registrations...</p>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="shops">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">SHOP DIRECTORY</span>
+            <h2>All Registered Shopkeepers</h2>
+            <p>Search and review every shop registered on QWIKO.</p>
+          </div>
+        </div>
+
+        <div class="directory-toolbar">
+          <div class="search-box">
+            <span>⌕</span>
+            <input
+              type="search"
+              id="shop-search"
+              placeholder="Search shop name, phone or address..."
+              aria-label="Search shopkeepers"
+            >
+          </div>
+
+          <select id="shop-status-filter" aria-label="Filter by approval status">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div id="all-shops-list" class="shop-grid">
+          <p class="loading-message">Loading registered shops...</p>
+        </div>
+        <p class="directory-result" id="directory-result"></p>
+      </section>
+
+      <footer class="footer">
+        <span>© <span id="current-year"></span> QWIKO</span>
+        <span>Built to connect customers with local print shops.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

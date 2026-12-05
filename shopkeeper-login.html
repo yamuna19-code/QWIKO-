@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Shopkeeper Login | QWIKO</title>
+
+  <link rel="stylesheet" href="assets/css/shopkeeper-login.css">
+</head>
+
+<body>
+
+  <main class="auth-container">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">Q</span>
+      <span>WIKO</span>
+    </a>
+
+    <section class="auth-card">
+
+      <h1>Shopkeeper account</h1>
+      <p class="subtitle">
+        Register your shop or sign in to continue.
+      </p>
+
+      <div class="tabs">
+        <button type="button" class="tab active" id="login-tab">
+          Login
+        </button>
+
+        <button type="button" class="tab" id="signup-tab">
+          Register
+        </button>
+      </div>
+
+      <form id="auth-form">
+
+        <label for="shop-name" id="shop-name-label" hidden>
+          Shop name
+        </label>
+
+        <input
+          id="shop-name"
+          type="text"
+          placeholder="Shop name"
+          autocomplete="organization"
+          hidden
+        >
+
+        <label for="email">Email address</label>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          minlength="8"
+          required
+        >
+
+        <div class="forgot-password-row">
+          <a href="forgot-password.html?role=shopkeeper">
+            Forgot Password?
+          </a>
+        </div>
+
+        <button
+          class="submit-button"
+          id="submit-button"
+          type="submit"
+        >
+          Login
+        </button>
+
+      </form>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <a class="back-link" href="index.html">
+        Back to QWIKO home
+      </a>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="assets/js/shopkeeper-login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+
+/* =========================================
+   QWIKO CUSTOMER PAGE
+========================================= */
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #172033;
+  background: #f6f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f6f8fc;
+}
+
+/* Header */
+
+.site-header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 7%;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.brand {
+  color: #172033;
+  font-size: 27px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: #2563eb;
+}
+
+/* Main container */
+
+.page-container {
+  width: min(100% - 32px, 900px);
+  margin: 55px auto 30px;
+}
+
+/* Shop information */
+
+.shop-card {
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+}
+
+.eyebrow {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.shop-card h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(25px, 5vw, 36px);
+}
+
+.shop-address,
+.message {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* Customer choices */
+
+.choice-section {
+  margin-top: 45px;
+  text-align: center;
+}
+
+.choice-section h2 {
+  font-size: clamp(22px, 4vw, 29px);
+}
+
+.section-description {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.choice-card {
+  padding: 30px 24px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+}
+
+.choice-icon {
+  font-size: 42px;
+}
+
+.choice-card h3 {
+  margin: 15px 0 10px;
+  font-size: 22px;
+}
+
+.choice-card p {
+  min-height: 66px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.choice-card button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 15px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.choice-card button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.choice-card button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Document upload section */
+
+.upload-section {
+  margin-top: 35px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+}
+
+.upload-section[hidden] {
+  display: none;
+}
+
+.upload-section h2 {
+  margin-top: 0;
+  font-size: 25px;
+}
+
+#document-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+#document-form label {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+#document-form input,
+#document-form select,
+#document-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #172033;
+  font: inherit;
+  font-size: 14px;
+}
+
+#document-form textarea {
+  resize: vertical;
+}
+
+#document-form input:focus,
+#document-form select:focus,
+#document-form textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+#submit-order {
+  min-height: 50px;
+  margin-top: 15px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#submit-order:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+#upload-message {
+  min-height: 20px;
+  margin-bottom: 0;
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: 55px;
+  color: #94a3b8;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+  .site-header {
+    height: 62px;
+    padding: 0 20px;
+  }
+
+  .page-container {
+    margin-top: 28px;
+  }
+
+  .shop-card {
+    padding: 24px 18px;
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-card p {
+    min-height: auto;
+  }
+
+  .upload-section {
+    padding: 22px 18px;
+  }
+}

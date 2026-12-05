@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Send documents to your QWIKO printing shop.">
+
+  <title>Send Documents | QWIKO</title>
+
+  <link rel="stylesheet" href="assets/css/send-documents.css">
+  <script type="module" src="assets/js/send-documents.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">QWIKO<span>.</span></a>
+  </header>
+
+  <main class="page-container">
+
+    <section class="shop-card" aria-live="polite">
+      <p class="eyebrow">YOUR PRINTING DESTINATION</p>
+      <h1 id="shop-name">Loading shop...</h1>
+      <p id="shop-address" class="shop-address"></p>
+      <p id="page-message" class="message" role="status">
+        Loading shop details...
+      </p>
+    </section>
+
+    <section class="choice-section">
+      <h2>How would you like to send your document?</h2>
+      <p class="section-description">
+        Choose your preferred method.
+      </p>
+
+      <div class="choice-grid">
+
+        <article class="choice-card">
+          <div class="choice-icon">📄</div>
+          <h3>Send File</h3>
+          <p>Select a document from your device and send it through QWIKO.</p>
+          <button id="file-option" type="button" disabled>
+            Choose File
+          </button>
+        </article>
+
+        <article class="choice-card">
+          <div class="choice-icon">💬</div>
+          <h3>WhatsApp</h3>
+          <p>Send your document directly to the shopkeeper through WhatsApp.</p>
+          <button id="whatsapp-option" type="button" disabled>
+            Open WhatsApp
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="upload-section" class="upload-section" hidden>
+      <h2>Select Your Document</h2>
+      <p class="section-description">
+        Choose a PDF, Word document or image. Maximum size: 20 MB.
+      </p>
+
+      <form id="document-form">
+        <label for="document-file">Choose your document</label>
+
+        <input
+          id="document-file"
+          type="file"
+          accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+          required
+        >
+
+        <button id="submit-order" type="submit">
+          Send Document
+        </button>
+
+        <p id="upload-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="site-footer">
+      <p>Powered by QWIKO</p>
+    </footer>
+
+  </main>
+</body>
+</html>

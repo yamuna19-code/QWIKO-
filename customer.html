@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta
+    name="description"
+    content="Send your documents to your QWIKO printing shop."
+  >
+
+  <title>Send Documents | QWIKO</title>
+
+  <link rel="stylesheet" href="assets/css/customer.css">
+  <script type="module" src="assets/js/customer.js"></script>
+</head>
+
+<body>
+  <header class="customer-header">
+    <a class="brand" href="index.html" aria-label="QWIKO home">
+      <span class="brand-mark">Q</span>
+      <span class="brand-name">WIKO</span>
+    </a>
+
+    <span class="secure-label">
+      <span class="secure-dot"></span>
+      Simple document printing
+    </span>
+  </header>
+
+  <main class="customer-main">
+
+    <section class="customer-intro">
+      <p class="eyebrow">WELCOME TO QWIKO</p>
+
+      <h1>Send your documents.<br>
+        <span>Get them printed.</span>
+      </h1>
+
+      <p>
+        Select your documents, choose your print preferences,
+        and send them directly to your printing shop.
+      </p>
+    </section>
+
+    <section class="shop-card" aria-label="Printing shop information">
+      <div class="shop-icon" aria-hidden="true">⌂</div>
+
+      <div class="shop-information">
+        <p class="shop-label">PRINTING SHOP</p>
+        <h2>Shop information will appear here</h2>
+        <p class="shop-description">
+          Your selected shop will be identified through its QR code.
+        </p>
+      </div>
+
+      <span class="shop-status">QR ACCESS</span>
+    </section>
+
+    <form class="print-form" id="print-order-form">
+
+      <div class="form-heading">
+        <div>
+          <p class="eyebrow">NEW PRINT REQUEST</p>
+          <h2>Prepare your documents</h2>
+        </div>
+
+        <span class="step-label">STEP 01</span>
+      </div>
+
+      <div class="form-group">
+        <label for="document-files">Select your documents</label>
+
+        <label class="upload-area" for="document-files">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span class="upload-title">Choose files to upload</span>
+          <span class="upload-description">PDF, JPG, PNG or DOCX</span>
+          <span class="upload-limit">Select one or more documents</span>
+        </label>
+
+        <input
+          type="file"
+          id="document-files"
+          name="documents"
+          accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+          multiple
+        >
+
+        <div
+          class="selected-files"
+          id="selected-files"
+          aria-live="polite"
+        >
+          No documents selected yet.
+        </div>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <div class="form-group">
+        <label for="print-type">Print type</label>
+
+        <select id="print-type" name="printType" required>
+          <option value="bw">Black & White</option>
+          <option value="color">Colour</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="copies">Number of copies</label>
+
+          <input
+            type="number"
+            id="copies"
+            name="copies"
+            min="1"
+            max="100"
+            value="1"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="paper-size">Paper size</label>
+
+          <select id="paper-size" name="paperSize" required>
+            <option value="A4">A4</option>
+            <option value="A3">A3</option>
+            <option value="A5">A5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Print sides</label>
+
+        <div class="choice-group">
+          <label class="choice-option">
+            <input
+              type="radio"
+              name="printSides"
+              value="single"
+              checked
+            >
+            <span>Single-sided</span>
+          </label>
+
+          <label class="choice-option">
+            <input
+              type="radio"
+              name="printSides"
+              value="double"
+            >
+            <span>Double-sided</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="customer-note">
+          Additional instructions
+          <span class="optional-label">Optional</span>
+        </label>
+
+        <textarea
+          id="customer-note"
+          name="note"
+          rows="3"
+          maxlength="500"
+          placeholder="Any special printing instructions?"
+        ></textarea>
+      </div>
+
+      <button type="submit" class="submit-button">
+        Submit print request
+        <span aria-hidden="true">→</span>
+      </button>
+
+      <p class="privacy-note">
+        Your documents will be securely sent to the selected printing shop.
+      </p>
+
+    </form>
+
+  </main>
+
+  <footer class="customer-footer">
+    <a class="footer-brand" href="index.html">QWIKO</a>
+    <p>Scan. Send. Print.</p>
+  </footer>
+
+</body>
+</html>
